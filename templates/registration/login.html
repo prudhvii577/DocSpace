@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Sign in | DocSpace{% endblock %}
+{% block content %}
+<main class="login-layout">
+  <section class="login-intro"><p class="eyebrow">A workspace for shared ideas</p><h1>Good ideas<br>start here<span class="brand-dot">.</span></h1><p>Write, organize and share documents in a focused workspace built for teams.</p><div class="feature-line"><span>✓</span> Rich-text documents</div><div class="feature-line"><span>✓</span> Simple team sharing</div><div class="feature-line"><span>✓</span> Import your text files</div></section>
+  <section class="login-card panel"><p class="eyebrow">Demo workspace</p><h2>Welcome back</h2><p class="muted">Sign in to access your documents.</p>
+    {% if form.errors %}<div class="notice error" role="alert">Invalid username or password. Please try again.</div>{% endif %}
+    <form method="post" class="stack">{% csrf_token %}
+      <label for="id_username">Username</label><input id="id_username" name="username" autocomplete="username" required autofocus value="{{ form.username.value|default_if_none:'' }}">
+      <label for="id_password">Password</label><input id="id_password" name="password" type="password" autocomplete="current-password" required>
+      <input type="hidden" name="next" value="{{ next }}"><button class="btn primary wide" type="submit">Sign in</button>
+    </form>
+    <div class="demo-box"><strong>Try the demo</strong><p>Owner: <code>alex</code> · Teammate: <code>sarah</code> · Other user: <code>john</code></p><p>Password for all: <code>DocSpaceDemo123!</code></p><p class="small muted">Public demo accounts. Do not enter private information.</p></div>
+  </section>
+</main>
+{% endblock %}

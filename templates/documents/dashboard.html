@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Workspace | DocSpace{% endblock %}
+{% block content %}
+<main class="dashboard">
+  <aside class="sidebar"><p class="eyebrow">Workspace</p><a class="nav-item active" href="#owned">▤ &nbsp; My documents <span>{{ owned|length }}</span></a><a class="nav-item" href="#shared">♧ &nbsp; Shared with me <span>{{ shared|length }}</span></a><div class="side-tip"><strong>Make it yours.</strong><p>Create a blank document or import your existing notes.</p></div></aside>
+  <div class="dashboard-main">
+    <section class="welcome"><div><p class="eyebrow">Your workspace</p><h1>Hello, {{ user.first_name|default:user.username }}.</h1><p class="muted">Pick up where you left off or start something new.</p></div><form method="post" action="{% url 'create_document' %}">{% csrf_token %}<button class="btn primary" type="submit">＋ New document</button></form></section>
+    <section class="import-card panel"><div class="import-icon" aria-hidden="true">↑</div><div class="import-description"><h2>Import a text file</h2><p class="muted small">UTF-8 .txt files up to 1 MB. Creates a new editable document.</p></div><form method="post" enctype="multipart/form-data" action="{% url 'import_document' %}" class="import-form">{% csrf_token %}<label class="sr-only" for="import-file">Choose text file</label><input id="import-file" name="file" type="file" accept=".txt,text/plain" required><button class="btn secondary" type="submit">Import</button></form></section>
+    <section id="owned" class="document-section"><div class="section-heading"><h2>My documents</h2><span class="count">{{ owned|length }}</span></div><div class="document-grid">{% for doc in owned %}<a class="document-card panel" href="{% url 'editor' doc.pk %}"><span class="doc-icon" aria-hidden="true">▤</span><span class="tag">Owned</span><h3>{{ doc.title }}</h3><p class="muted small">Updated {{ doc.updated_at|date:'M j, Y · H:i' }} UTC</p><span class="open-link">Open document →</span></a>{% empty %}<div class="empty-state">No documents yet. Select New document to get started.</div>{% endfor %}</div></section>
+    <section id="shared" class="document-section"><div class="section-heading"><h2>Shared with me</h2><span class="count">{{ shared|length }}</span></div><div class="document-grid">{% for doc in shared %}<a class="document-card panel" href="{% url 'editor' doc.pk %}"><span class="doc-icon shared-icon" aria-hidden="true">▤</span><span class="tag shared-tag">Shared</span><h3>{{ doc.title }}</h3><p class="muted small">Owner: {{ doc.owner.username }} · Can edit</p><span class="open-link">Open document →</span></a>{% empty %}<div class="empty-state">Documents shared with you will appear here.</div>{% endfor %}</div></section>
+  </div>
+</main>
+{% endblock %}

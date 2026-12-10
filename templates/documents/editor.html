@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ doc.title }} | DocSpace{% endblock %}
+{% block head %}<link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet">{% endblock %}
+{% block content %}
+<main class="editor-layout">
+  <div class="editor-top"><div class="editor-info"><a class="back-link" href="{% url 'dashboard' %}">← All documents</a><label class="sr-only" for="document-title">Document title</label><input id="document-title" class="title-input" maxlength="160" value="{{ doc.title }}" required><div class="editor-meta"><span class="tag {% if not is_owner %}shared-tag{% endif %}">{% if is_owner %}Owned{% else %}Shared · Can edit{% endif %}</span><span>Owner: {{ doc.owner.username }}</span><span id="save-status" role="status" aria-live="polite">Saved</span></div></div><div class="editor-actions">{% if is_owner %}<button class="btn secondary" type="button" id="share-open">Share</button>{% endif %}<button class="btn primary" id="save-button" type="button" disabled>Save document</button></div></div>
+  <div class="editor-workspace">
+    <div class="editor-shell" id="editor-shell" data-save-url="{% url 'save_document' doc.pk %}">
+      <div id="toolbar"><span class="ql-formats"><select class="ql-header" aria-label="Heading"><option selected>Normal</option><option value="1">Heading 1</option><option value="2">Heading 2</option><option value="3">Heading 3</option></select></span><span class="ql-formats"><button class="ql-bold" aria-label="Bold"></button><button class="ql-italic" aria-label="Italic"></button><button class="ql-underline" aria-label="Underline"></button></span><span class="ql-formats"><button class="ql-list" value="ordered" aria-label="Numbered list"></button><button class="ql-list" value="bullet" aria-label="Bulleted list"></button></span><span class="ql-formats"><button class="ql-clean" aria-label="Clear formatting"></button></span></div>
+      <div class="paper"><div id="editor"></div><noscript><p class="notice error">Enable JavaScript to edit documents.</p></noscript></div>
+      <div class="editor-footer"><span id="word-count">0 words</span><span>Ctrl / ⌘ + S to save</span></div>
+    </div>
+    <aside class="editor-help panel"><p class="eyebrow">Document details</p><h3>Keep ideas moving.</h3><p class="muted small">Use the toolbar to format text and organize your thoughts. Save before switching accounts or sharing.</p><hr><p class="small"><strong>Access</strong><br>{% if is_owner %}You own this document and manage sharing.{% else %}You can edit this document. Only the owner manages access.{% endif %}</p><p class="small muted">Changes are saved when you select Save. Simultaneous editing is not supported.</p></aside>
+  </div>
+</main>
+{{ doc.content|json_script:'document-content' }}
+<form id="csrf-form" hidden>{% csrf_token %}</form>
+{% if is_owner %}
+<dialog id="share-dialog" class="share-dialog"><div class="dialog-heading"><div><p class="eyebrow">Manage access</p><h2>Share document</h2></div><button type="button" id="share-close" class="btn ghost" aria-label="Close sharing dialog">✕</button></div><p class="muted small">Enter a teammate's username to grant editing access.</p><form method="post" action="{% url 'share_document' doc.pk %}" class="share-form">{% csrf_token %}<label for="share-username">Username</label><div class="inline-form"><input id="share-username" name="username" maxlength="150" placeholder="e.g. sarah" required><button class="btn primary" type="submit">Share</button></div></form><hr><h3>People with access</h3><div class="access-row"><span class="avatar">{{ doc.owner.username|first|upper }}</span><strong>{{ doc.owner.username }}</strong><span class="muted small push">Owner</span></div>{% for share in shares %}<div class="access-row"><span class="avatar">{{ share.shared_with.username|first|upper }}</span><strong>{{ share.shared_with.username }}</strong><span class="muted small push">Editor</span><form action="{% url 'revoke_share' doc.pk share.pk %}" method="post">{% csrf_token %}<button class="btn ghost danger-text" type="submit">Remove</button></form></div>{% endfor %}<p class="small muted">Only the owner can add or remove access.</p></dialog>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script defer src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script><script defer src="{% static 'js/editor.js' %}"></script><script defer src="{% static 'js/sharing.js' %}"></script>{% endblock %}
