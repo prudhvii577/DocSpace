@@ -4,7 +4,13 @@
 {% block head %}<link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet">{% endblock %}
 {% block content %}
 <main class="editor-layout">
-  <div class="editor-top"><div class="editor-info"><a class="back-link" href="{% url 'dashboard' %}">← All documents</a><label class="sr-only" for="document-title">Document title</label><input id="document-title" class="title-input" maxlength="160" value="{{ doc.title }}" required><div class="editor-meta"><span class="tag {% if not is_owner %}shared-tag{% endif %}">{% if is_owner %}Owned{% else %}Shared · Can edit{% endif %}</span><span>Owner: {{ doc.owner.username }}</span><span id="save-status" role="status" aria-live="polite">Saved</span></div></div><div class="editor-actions">{% if is_owner %}<button class="btn secondary" type="button" id="share-open">Share</button>{% endif %}<button class="btn primary" id="save-button" type="button" disabled>Save document</button></div></div>
+  <div class="editor-top"><div class="editor-info"><a class="back-link" href="{% url 'dashboard' %}">← All documents</a><label class="sr-only" for="document-title">Document title</label><input id="document-title" class="title-input" maxlength="160" value="{{ doc.title }}" required><div class="editor-meta"><span class="tag {% if not is_owner %}shared-tag{% endif %}">{% if is_owner %}Owned{% else %}Shared · Can edit{% endif %}</span><span>Owner: {{ doc.owner.username }}</span><span id="save-status" role="status" aria-live="polite">Saved</span></div></div><div class="editor-actions">{% if is_owner %}
+    <form method="post" action="{% url 'delete_document' doc.pk %}" onsubmit="return confirm('Permanently delete this document and remove all shared access? This cannot be undone.');">
+      {% csrf_token %}
+      <button class="btn secondary danger-text" type="submit">Delete</button>
+    </form>
+    <button class="btn secondary" type="button" id="share-open">Share</button>
+    {% endif %}<button class="btn primary" id="save-button" type="button" disabled>Save document</button></div></div>
   <div class="editor-workspace">
     <div class="editor-shell" id="editor-shell" data-save-url="{% url 'save_document' doc.pk %}">
       <div id="toolbar"><span class="ql-formats"><select class="ql-header" aria-label="Heading"><option selected>Normal</option><option value="1">Heading 1</option><option value="2">Heading 2</option><option value="3">Heading 3</option></select></span><span class="ql-formats"><button class="ql-bold" aria-label="Bold"></button><button class="ql-italic" aria-label="Italic"></button><button class="ql-underline" aria-label="Underline"></button></span><span class="ql-formats"><button class="ql-list" value="ordered" aria-label="Numbered list"></button><button class="ql-list" value="bullet" aria-label="Bulleted list"></button></span><span class="ql-formats"><button class="ql-clean" aria-label="Clear formatting"></button></span></div>

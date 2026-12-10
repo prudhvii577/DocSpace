@@ -106,3 +106,14 @@ def revoke_share(request, pk, share_id):
     doc.shares.filter(pk=share_id).delete()
     messages.success(request, 'Access removed.')
     return redirect('editor', pk=pk)
+
+
+@login_required
+@require_POST
+def delete_document(request, pk):
+    doc = get_accessible_document(request.user, pk)
+    if doc.owner_id != request.user.pk:
+        return HttpResponseForbidden('Only the document owner can delete it.')
+    doc.delete()
+    messages.success(request, 'Document deleted successfully.')
+    return redirect('dashboard')

@@ -97,3 +97,32 @@ class DocumentFlowTests(TestCase):
         self.share('missing')
         self.share('owner')
         self.assertFalse(DocumentShare.objects.exists())
+
+
+    def test_owner_can_delete_document_and_shares(self):
+        DocumentShare.objects.create(document=self.doc, shared_with=self.editor_user)
+        self.client.force_login(self.owner)
+        url = reverse('delete_document', args=[self.doc.pk])
+        self.assertContains(self.client.get(reverse('editor', args=[self.doc.pk])), url)
+        self.assertRedirects(self.client.post(url), reverse('dashboard'))
+        self.assertFalse(Document.objects.filter(pk=self.doc.pk).exists())
+        self.assertFalse(DocumentShare.objects.filter(document_id=self.doc.pk).exists())
+        self.client.force_login(self.editor_user)
+        self.assertEqual(self.client.get(reverse('editor', args=[self.doc.pk])).status_code, 404)
+
+    def test_shared_and_unrelated_users_cannot_delete(self):
+        DocumentShare.objects.create(document=self.doc, shared_with=self.editor_user)
+        url = reverse('delete_document', args=[self.doc.pk])
+        self.client.force_login(self.editor_user)
+        self.assertNotContains(self.client.get(reverse('editor', args=[self.doc.pk])), url)
+        self.assertEqual(self.client.post(url).status_code, 403)
+        self.client.force_login(self.other)
+        self.assertEqual(self.client.post(url).status_code, 404)
+        self.assertTrue(Document.objects.filter(pk=self.doc.pk).exists())
+
+    def test_delete_requires_login_and_post(self):
+        url = reverse('delete_document', args=[self.doc.pk])
+        self.assertEqual(self.client.post(url).status_code, 302)
+        self.client.force_login(self.owner)
+        self.assertEqual(self.client.get(url).status_code, 405)
+        self.assertTrue(Document.objects.filter(pk=self.doc.pk).exists())
