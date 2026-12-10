@@ -10,21 +10,17 @@
 | `node --check static/js/sharing.js` | PASS — JavaScript syntax |
 | `bash -n build.sh` | PASS — shell syntax |
 
-## Not executed / pending
+## Candidate-reported local results
 
-- Django installation was unavailable in the generation environment (pip could not find a Django distribution). Consequently, Django migration checks, the eight Django integration tests, server startup and template rendering have not been executed here.
-- Quill CDN loading, visual layout, browser editing and actual end-to-end behavior have not been verified here.
-- Render/Neon deployment, live persistence and a real walkthrough recording remain pending.
+On December 10, 2026, the candidate reported completing dependency installation, migrations, demo seeding, `python manage.py check`, `python manage.py test` and server startup without errors. The source includes eight Django integration tests. The exact test runner output was not supplied.
 
-Syntax and standalone validation results are not a guarantee that the complete application is error-free. Run the following after installation and record real results before submission:
+## Deployment
 
-```cmd
-python manage.py check
-python manage.py makemigrations --check --dry-run
-python manage.py migrate
-python manage.py seed_demo
-python manage.py test
-python manage.py runserver
-```
+- GitHub push succeeded: https://github.com/prudhvii577/DocSpace
+- Render deployment showed Live status: https://docspace-ckky.onrender.com
+- Neon PostgreSQL configured through the Render Blueprint.
+- Candidate reported that the live website works.
 
-Then follow the manual reviewer flow in README. Update this document with the actual local and live test results.
+## Not separately verified
+
+Individual live editing, import, sharing, unauthorized access, revocation and persistence after service restart have not been separately documented. Run the reviewer flow in README and record actual results if not already done. Migration drift check was not reported. The walkthrough video is pending.

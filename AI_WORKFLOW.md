@@ -1,30 +1,21 @@
-# AI workflow note — review and complete before submission
+# AI workflow note
 
-## AI tools used
+## Tools and contribution
 
-ChatGPT helped interpret the assignment, define the product scope, choose an architecture, generate the initial Django source code and documentation, and create tests.
+ChatGPT helped interpret the assignment, scope the product, design the architecture, and generate the initial Django application, separate frontend files, tests and documentation. It also provided troubleshooting and deployment guidance. The initial source code was AI-generated rather than independently written by the candidate.
 
-## Where AI accelerated work
+## Decisions and rejected suggestions
 
-- Broke the open-ended task into document editing, importing, sharing and deployment.
-- Drafted separated modules, Django templates, CSS, Quill integration, input validation and test scenarios.
-- Prepared setup, deployment and reviewer instructions, allowing more time for hands-on validation.
+I chose to retain Django rather than switch to FastAPI when the AI environment could not install Django. I am familiar with Django, and it allows the frontend and backend to be deployed together. The project uses asynchronous sharing, explicit saving and plain-text import rather than complex real-time collaboration or file conversion. This keeps the core workflow manageable within the time limit.
 
-## Decisions and output changes
+## Verification and candidate contribution
 
-The first plan considered adding more collaboration features, but the chosen design focuses on asynchronous sharing and explicit saves. A FastAPI fallback was considered when Django could not be installed in ChatGPT's environment; Django was retained at the candidate's request because it is familiar and suited to the project. The design uses plain-text import rather than complex document conversion, and Django templates rather than a separate React deployment.
+I extracted the generated project, created a virtual environment, installed the dependencies, ran migrations, seeded demo users, ran Django checks and automated tests, and started the application locally. I reported that these commands completed without errors. I created the GitHub repository and pushed the source, created a Neon database, and deployed the project using a Render Blueprint. Render reported Live status, and I opened the hosted application and reported that it works.
 
-## Verification actually completed by AI
+The AI environment ran four standalone validation tests and syntax checks. It could not install Django, so Django runtime verification was performed locally instead. See TEST_STATUS.md for the distinction between recorded and candidate-reported checks.
 
-See TEST_STATUS.md for the recorded packaging checks and limitations. The Django runtime and browser flow were not verified in the AI environment. Do not represent generated tests as passed until they have actually been run.
+## Remaining verification and limitations
 
-## Candidate's own review — fill in after testing
+Individual live browser scenarios, UX review details and persistence after a hosting restart have not been separately recorded in this note. Real-time editing, version history and advanced imports are outside scope. Public demo credentials are for demonstration only.
 
-- Which files and decisions I personally reviewed: [complete]
-- What AI-generated output I changed or rejected and why: [complete; include only real changes]
-- Local Django test result and command: [complete]
-- Browser checks and bugs I fixed: [complete]
-- Live deployment and persistence verification: [complete]
-- What remains incomplete: [complete]
-
-The purpose of this note is to report the actual workflow, not to imply that AI output was manually reviewed when it was not.
+Before submitting, review this note and add any specific code changes, manual browser scenarios or UX improvements you personally performed. Do not claim checks you did not carry out.

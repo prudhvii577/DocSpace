@@ -30,4 +30,4 @@ This is a small shared workspace, not Google Docs. Concurrent editing is last-wr
 
 ## Verification
 
-The package includes backend integration tests and independent validation tests. See TEST_STATUS.md for actual results. Local and deployed browser review is still required before describing the product as verified end to end.
+The package includes backend integration tests and independent validation tests. See TEST_STATUS.md for actual results. The candidate reported successful local Django setup and tests and a working live service. Individual live browser checks and restart persistence are not separately recorded.

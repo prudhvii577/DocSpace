@@ -2,6 +2,12 @@
 
 A small Google Docs-inspired workspace for the Ajaia LLC AI-Native Full Stack Developer assignment. Django handles authentication, permissions and persistence; Quill provides rich-text editing. This is a deliberately scoped asynchronous document-sharing demo, not a real-time co-editing system.
 
+## Live demo
+
+- Application: https://docspace-ckky.onrender.com
+- Source: https://github.com/prudhvii577/DocSpace
+- Hosted on Render (free instance), backed by Neon PostgreSQL. The service may take 50 seconds or more to wake after inactivity.
+
 ## Features
 
 - Seeded login accounts, separate owned/shared document sections.
@@ -58,7 +64,7 @@ python manage.py test
 python -m unittest checks.test_validation
 ```
 
-The Django suite covers login requirements, document persistence, sharing, access denial, revocation and import validation. The standalone validation suite has no Django dependency. See `TEST_STATUS.md` for the checks actually executed during packaging. Run the full Django suite locally and perform the browser flow above before submission.
+The Django suite covers login requirements, document persistence, sharing, access denial, revocation and import validation. The standalone validation suite has no Django dependency. See `TEST_STATUS.md` for packaging checks, candidate-reported local test results and live deployment status.
 
 ## Deployment: Render + Neon PostgreSQL
 
@@ -84,7 +90,7 @@ Local SQLite is convenient but should not be used on a free Render web service w
 6. Deploy. The build script installs dependencies, collects static files, applies migrations and seeds accounts. Render's external hostname is automatically allowed and trusted by Django. For a custom domain, also set `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS`.
 7. Open the deployed HTTPS URL and repeat the review flow. Redeploy/restart and confirm the document still exists. Free services may have cold-start delays.
 
-Alternatively use the included `render.yaml` Blueprint and provide `DATABASE_URL` when prompted. The configuration is provided, but deployment must be performed and verified in your hosting account.
+Alternatively use the included `render.yaml` Blueprint and provide `DATABASE_URL` when prompted. The Blueprint was used to deploy the live demo linked above.
 
 ## Source organization
 
@@ -114,6 +120,6 @@ config/                   Django settings, root URLs, WSGI
 - Only `.txt` import; no DOCX/PDF import or export. No comments, revision history, public registration or email invitations.
 - The Quill editor is fetched from a pinned CDN version; an internet connection is required. The UI shows an error if it cannot load.
 - Public demo accounts are intentionally reusable, so reviewers can encounter documents created by earlier visitors. A production product would need unique accounts and abuse controls.
-- Deployment, a real video recording and browser verification are not included as completed work. Complete these before submission and update the notes truthfully.
+- The live service was deployed successfully and the candidate reported that it works. Individual browser checks and persistence across a service restart have not been separately recorded.
 
 See `ARCHITECTURE.md`, `AI_WORKFLOW.md`, `SUBMISSION.md` and `VIDEO_LINK.txt`.
